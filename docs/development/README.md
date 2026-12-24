@@ -43,6 +43,10 @@ Inspect the wheel and source distribution for the formatter API, license, typing
 dependency metadata. Verify clean installation on CPython 3.11–3.14 while keeping Core access
 within its public context API and avoiding exporter/backend dependencies.
 
+CI builds both distributions, installs each into a separate target directory, and imports
+`orbit_logging` from outside the checkout on CPython 3.11–3.14. This checks the built archives;
+it does not validate a published package index or external logging sink.
+
 Review JSON schema and privacy behavior together. Confirm the formatter selects fields explicitly,
 keeps Orbit application/request/correlation/trace/span context within documented bounds, truncates
 messages above 16,384 characters with a valid JSON marker, and emits no arbitrary `LogRecord.extra`
