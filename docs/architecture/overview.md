@@ -63,10 +63,7 @@ when required. This package does not create a queue or worker thread. Message fo
 `LogRecord.getMessage()` happens before truncation, so callers should avoid constructing huge log
 messages.
 
-## Source layout and compatibility
+## Compatibility
 
-- `src/orbit_logging/formatter.py`: selected-field JSON serialization and field bounds.
-- `src/orbit_logging/__init__.py`: the `JSONFormatter` public import.
-
-The distribution declares Python `>=3.11,<3.15` and `orbit-core>=0.1.0a1,<0.2`. It is alpha;
-see `pyproject.toml` for the authoritative dependency range.
+The package supports Python 3.11 through 3.14 and depends on Orbit Core's public runtime-context
+API. Its public API may change before a stable release.

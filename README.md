@@ -4,10 +4,8 @@
 standard-library `logging.Formatter` that adds Orbit's task-local application, request, correlation,
 trace and span context to each JSON record.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-core -e ./orbit-logging
-```
+Install this package alongside Orbit Core using the Python package source configured for your
+project.
 
 Attach the formatter to a handler configured by your application or hosting environment:
 
@@ -31,8 +29,8 @@ logging backend, or transport. Install a separate integration for those capabili
 
 ## Status
 
-This package is alpha; its API is not stable and it is not yet a published release. It supports
-Python 3.11 through 3.14.
+This package is alpha and supports Python 3.11 through 3.14. Its API may change before a stable
+release.
 
 ## Documentation
 

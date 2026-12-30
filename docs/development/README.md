@@ -36,30 +36,9 @@ label handling, but do not exercise a configured production handler or sink.
 Follow the contribution guide, governance, code of conduct, and security policy. Keep fixtures
 synthetic and report local validation separately from hosted CI and live collector behavior.
 
-## Release readiness
+## Verification boundary
 
-Before publication, align the alpha version in `pyproject.toml`, `CHANGELOG.md`, and release notes.
-Inspect the wheel and source distribution for the formatter API, license, typing marker, and
-dependency metadata. Verify clean installation on CPython 3.11–3.14 while keeping Core access
-within its public context API and avoiding exporter/backend dependencies.
-
-CI builds both distributions, installs each into a separate target directory, and imports
-`orbit_logging` from outside the checkout on CPython 3.11–3.14. This checks the built archives;
-it does not validate a published package index or external logging sink.
-
-Review JSON schema and privacy behavior together. Confirm the formatter selects fields explicitly,
-keeps Orbit application/request/correlation/trace/span context within documented bounds, truncates
-messages above 16,384 characters with a valid JSON marker, and emits no arbitrary `LogRecord.extra`
-fields. Exception type may be included, but exception message, traceback text, stack locals, and
-secrets must remain omitted. Applications still must avoid passing secrets in message text. Test
-serialized output, including Unicode and exception records, rather than only inspecting intermediate
-objects.
-
-Keep logger and handler ownership with the application. Importing the package must not configure
-the root logger, install handlers, choose a sink, or add a transport. Document schema field changes
-as compatibility changes for collectors and dashboards.
-
-Separate in-memory record tests and hosted CI from sink validation. A release claim about output
-encoding, redaction, or context must identify Python and Core versions exercised. Live sink checks
-must name the handler/collector and configuration; formatter tests do not establish collector
-acceptance or dashboard behavior. State any unverified sink integration clearly.
+The tests exercise JSON formatting and Core context binding with in-memory log records. They cover
+field selection, exception-message exclusion, message bounds, and label handling. They do not
+exercise production handlers, delivery guarantees, collectors, or dashboards; those remain the
+application's responsibility.
